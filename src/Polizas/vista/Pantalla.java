@@ -29,8 +29,11 @@ import java.util.regex.Pattern;
 // Capa de vista: molde de todas las pantallas de captura (título, formulario, botones, búsqueda y tabla).
 // Cada pantalla (Clientes, Vehículos, Pólizas...) hereda de esta y solo dice qué campos tiene
 // y qué método de su DAO llama en cada botón. Las pantallas no escriben SQL (separación por capas).
+// [POO: ABSTRACCION] Clase abstracta: es el molde de las pantallas; no se crean objetos Pantalla.
+// [POO: HERENCIA] Hereda de JPanel (Swing) y es la clase padre de todas las pantallas (Clientes, Vehículos, Pólizas...).
 public abstract class Pantalla extends JPanel {
 
+    // [POO: ENCAPSULAMIENTO] protected: solo esta clase y sus hijas usan estos componentes; private: solo esta clase.
     protected JPanel formulario = new JPanel(new GridLayout(0, 4, 10, 6)); // etiqueta, campo, etiqueta, campo
     protected JButton btnAgregar = new JButton("Agregar");
     protected JButton btnActualizar = new JButton("Actualizar");
@@ -86,6 +89,7 @@ public abstract class Pantalla extends JPanel {
         add(new JScrollPane(tabla), BorderLayout.CENTER);
 
         // Qué hace cada botón
+        // [POO: POLIMORFISMO] this::agregar ejecuta el agregar() de la pantalla real (Clientes, Vehículos o Pólizas).
         btnAgregar.addActionListener(e -> hacer(this::agregar, "Registro agregado."));
         btnActualizar.addActionListener(e -> hacer(this::actualizar, "Registro actualizado."));
         btnEliminar.addActionListener(e -> {
@@ -110,6 +114,8 @@ public abstract class Pantalla extends JPanel {
         });
     }
 
+    // [POO: ABSTRACCION] Métodos abstractos: dicen QUÉ debe hacer cada pantalla, no CÓMO.
+    // [POO: POLIMORFISMO] Cada pantalla hija los implementa a su manera con @Override.
     // Lo que cada pantalla debe hacer (métodos abstractos)
     protected abstract void cargarTabla() throws SQLException;  // trae los registros y llena la tabla
     protected abstract void agregar() throws SQLException;      // lee el formulario y lo guarda con el DAO
@@ -186,6 +192,7 @@ public abstract class Pantalla extends JPanel {
     }
 
     // Ejecuta la acción de un botón. Si sale bien, recarga la tabla; si no, muestra el error.
+    // [CONEXION BD] Si la base rechaza algo, Conexion.mensaje() traduce el error al español.
     private void hacer(Accion accion, String exito) {
         try {
             accion.ejecutar();

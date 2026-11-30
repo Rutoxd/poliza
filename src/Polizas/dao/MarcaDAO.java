@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 // DAO de Marca: alta, consulta, modificación y eliminación en la tabla marca.
+// [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
+// [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class MarcaDAO implements Dao<Marca> {
 
     @Override

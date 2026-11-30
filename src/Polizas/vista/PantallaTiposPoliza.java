@@ -9,6 +9,8 @@ import javax.swing.JTextField;
 
 // Capa de vista - catálogo de tipos de póliza. Los tipos no se borran: el botón "Desactivar"
 // llama a desactivar() de TipoPolizaDAO.
+// [POO: HERENCIA] Hereda de Pantalla el formulario, los botones, el buscador y la tabla.
+// [POO: POLIMORFISMO] Implementa con @Override los métodos abstractos de Pantalla a su manera.
 public class PantallaTiposPoliza extends Pantalla {
 
     private final TipoPolizaDAO dao = new TipoPolizaDAO();   // acceso a datos (capa DAO)

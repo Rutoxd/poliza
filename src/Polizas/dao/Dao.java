@@ -6,6 +6,8 @@ import java.util.List;
 // Capa de acceso a datos: contrato del patrón DAO (Data Access Object).
 // Cada clase del modelo tiene su DAO, que es el único lugar donde está su SQL.
 // T es la clase del modelo que guarda el DAO (Cliente, Vehiculo, Poliza...).
+// [POO: ABSTRACCION] Interfaz: define QUÉ operaciones tiene todo DAO, sin decir CÓMO se hacen.
+// [POO: POLIMORFISMO] Cada DAO la implementa distinto; T es un genérico (Cliente, Poliza...).
 public interface Dao<T> {
 
     // Alta: guarda el objeto como registro nuevo y le asigna el id que dio la base.

@@ -2,8 +2,11 @@ package Polizas.modelo;
 
 // Capa de modelo: clase abstracta con los datos que comparten Cliente y Usuario (herencia).
 // No se crean objetos Persona directamente, solo Cliente o Usuario.
+// [POO: ABSTRACCION] Clase abstracta: reúne lo común de una persona; no se pueden crear objetos Persona.
+// [POO: HERENCIA] Es la clase padre de Cliente y Usuario.
 public abstract class Persona {
 
+    // [POO: ENCAPSULAMIENTO] Atributos private: solo se leen y cambian con los getters y setters de abajo.
     private int id;
     private String nombre;
     private String telefono;
@@ -36,6 +39,7 @@ public abstract class Persona {
     public String getCorreo() { return correo; }
     public void setCorreo(String correo) { this.correo = correo; }
 
+    // [POO: POLIMORFISMO] Sobrescritura: redefine toString() heredado de Object (las listas muestran el nombre).
     @Override
     public String toString() {
         return nombre;

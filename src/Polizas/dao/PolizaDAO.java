@@ -12,6 +12,8 @@ import java.util.List;
 
 // DAO de Poliza (Módulo 3): alta, consulta, modificación y eliminación en las tablas poliza
 // y polizaCobertura. Usa los demás DAO para armar la póliza completa (asociación entre clases).
+// [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
+// [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class PolizaDAO implements Dao<Poliza> {
 
     private final VehiculoDAO vehiculoDAO = new VehiculoDAO();
@@ -29,6 +31,7 @@ public class PolizaDAO implements Dao<Poliza> {
     public void registrar(Poliza p) throws SQLException {
         p.validar();
         try (Connection cn = Conexion.conectar()) {
+            // [CONEXION BD] Transacción: póliza y coberturas se guardan todas o ninguna (commit / rollback).
             cn.setAutoCommit(false);
             try {
                 revisarVigencia(cn, p);
@@ -53,6 +56,7 @@ public class PolizaDAO implements Dao<Poliza> {
     public void actualizar(Poliza p) throws SQLException {
         p.validar();
         try (Connection cn = Conexion.conectar()) {
+            // [CONEXION BD] Transacción: póliza y coberturas se guardan todas o ninguna (commit / rollback).
             cn.setAutoCommit(false);
             try {
                 revisarVigencia(cn, p);

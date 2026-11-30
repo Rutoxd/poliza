@@ -13,6 +13,8 @@ import java.util.List;
 
 // DAO de AvisoVencimiento: alta, consulta, modificación y eliminación en la tabla avisoVencimiento.
 // Un aviso de tipo POLIZA guarda solo idPoliza; uno de tipo PAGO, solo idPago (ck_aviso_tipo).
+// [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
+// [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class AvisoVencimientoDAO implements Dao<AvisoVencimiento> {
 
     // RF-31 y RF-32: guarda el aviso generado.

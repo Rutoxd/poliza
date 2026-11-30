@@ -11,6 +11,8 @@ import java.util.List;
 
 // DAO de Modelo: alta, consulta, modificación y eliminación en la tabla modelo.
 // Al leer, trae también la marca de cada modelo (JOIN).
+// [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
+// [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class ModeloDAO implements Dao<Modelo> {
 
     private static final String SELECT = "SELECT mo.idModelo, mo.nombreModelo, ma.idMarca, ma.nombreMarca "

@@ -7,6 +7,8 @@ import java.util.List;
 import javax.swing.JTextField;
 
 // Capa de vista - catálogo de coberturas. Guarda con CoberturaDAO.
+// [POO: HERENCIA] Hereda de Pantalla el formulario, los botones, el buscador y la tabla.
+// [POO: POLIMORFISMO] Implementa con @Override los métodos abstractos de Pantalla a su manera.
 public class PantallaCoberturas extends Pantalla {
 
     private final CoberturaDAO dao = new CoberturaDAO();   // acceso a datos (capa DAO)

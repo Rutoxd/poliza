@@ -8,6 +8,7 @@ import java.util.List;
 // Capa de modelo: póliza de seguro de un vehículo. Es la clase central del sistema.
 // Se guarda en las tablas poliza y polizaCobertura por medio de PolizaDAO.
 // Corrección de Fase 3: el estado no se guarda, se calcula; y el cliente se obtiene del vehículo.
+// [POO: ENCAPSULAMIENTO] Todos los atributos son private y las reglas (validar, calcularEstado) viven dentro de la clase.
 public class Poliza {
 
     public static final int DIAS_POR_VENCER = 7;   // RN-11
@@ -17,6 +18,7 @@ public class Poliza {
     private LocalDate fechaInicio;
     private LocalDate fechaFin;
     private double primaTotal;
+    // [POO: ASOCIACION] La póliza se relaciona con otros objetos (vehículo, aseguradora, tipo, usuario), no con ids sueltos.
     private Vehiculo vehiculo;
     private Aseguradora aseguradora;
     private TipoPoliza tipoPoliza;
@@ -24,6 +26,7 @@ public class Poliza {
     private Poliza polizaAnterior;        // la póliza que esta renueva
     private Usuario usuario;              // quién la registró
     private List<Cobertura> coberturas = new ArrayList<>();
+    // [POO: COMPOSICION] Pagos y cancelación son partes de la póliza: no existen sin ella.
     private List<Pago> pagos = new ArrayList<>();          // composición
     private Cancelacion cancelacion;                       // composición, 0..1
 
@@ -158,6 +161,7 @@ public class Poliza {
     public Cancelacion getCancelacion() { return cancelacion; }
     public void setCancelacion(Cancelacion cancelacion) { this.cancelacion = cancelacion; }
 
+    // [POO: POLIMORFISMO] Sobrescritura de toString(): las listas muestran el número de póliza.
     @Override
     public String toString() {
         return numero;

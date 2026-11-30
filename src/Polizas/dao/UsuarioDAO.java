@@ -11,6 +11,8 @@ import java.util.List;
 
 // DAO de Usuario: alta, consulta, modificación y eliminación en la tabla usuario.
 // La contraseña se cifra en la base con SHA-256 (RNF-03) y nunca se lee de vuelta.
+// [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
+// [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class UsuarioDAO implements Dao<Usuario> {
 
     @Override

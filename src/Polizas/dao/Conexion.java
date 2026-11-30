@@ -11,6 +11,9 @@ import java.sql.Statement;
 // Capa de acceso a datos: conexión con la base de datos "polizas" (MySQL o MariaDB) por JDBC.
 // Solo los DAO la usan; las pantallas nunca escriben SQL.
 // Si se ejecuta sola (tiene main), prueba la conexión y muestra cuántos registros hay en cada tabla.
+// [CONEXION BD] Esta es la clase que conecta Java con la base de datos por JDBC.
+// [POO: ENCAPSULAMIENTO] Los datos de conexión son private: nadie fuera de esta clase los ve.
+// [POO: ABSTRACCION] Los DAO solo llaman conectar(), ejecutar() o insertar(); no ven los detalles de JDBC.
 public class Conexion {
 
     // Datos de conexión: la base se crea con sql/polizas.sql
@@ -18,11 +21,13 @@ public class Conexion {
     private static final String USUARIO = "poliza";
     private static final String PASSWORD = "poliza123";
 
+    // [CONEXION BD] Aquí se abre la conexión con DriverManager.getConnection(URL, USUARIO, contraseña).
     // Abre una conexión nueva. Quien la usa la cierra (try-with-resources).
     public static Connection conectar() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, PASSWORD);
     }
 
+    // [CONEXION BD] Consulta parametrizada: los datos van aparte del SQL (evita la inyección SQL).
     // Prepara una sentencia SQL: cada ? se cambia por un dato, en orden (consulta parametrizada).
     // Usar ? en lugar de pegar el texto evita la inyección SQL.
     public static PreparedStatement preparar(Connection cn, String sql, Object... datos) throws SQLException {
@@ -40,6 +45,7 @@ public class Conexion {
         }
     }
 
+    // [POO: POLIMORFISMO] Sobrecarga: dos métodos ejecutar() con el mismo nombre y distintos parámetros (igual insertar()).
     // Ejecuta un INSERT, UPDATE o DELETE con su propia conexión.
     public static void ejecutar(String sql, Object... datos) throws SQLException {
         try (Connection cn = conectar()) {

@@ -11,6 +11,8 @@ import javax.swing.JComboBox;
 import javax.swing.JTextField;
 
 // Capa de vista - catálogo de modelos: cada modelo se liga a una marca de la lista. Guarda con ModeloDAO.
+// [POO: HERENCIA] Hereda de Pantalla el formulario, los botones, el buscador y la tabla.
+// [POO: POLIMORFISMO] Implementa con @Override los métodos abstractos de Pantalla a su manera.
 public class PantallaModelos extends Pantalla {
 
     private final ModeloDAO dao = new ModeloDAO();   // acceso a datos (capa DAO)

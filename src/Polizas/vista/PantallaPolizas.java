@@ -32,6 +32,9 @@ import javax.swing.JTextField;
 // Capa de vista - Módulo 3, Gestión de Pólizas: alta, consulta, modificación y eliminación.
 // El vehículo (y con él el cliente), la aseguradora, el tipo y el usuario se eligen de listas,
 // y las coberturas se marcan con casillas. Guarda con PolizaDAO; aquí no hay SQL.
+// [POO: HERENCIA] Hereda de Pantalla el formulario, los botones, el buscador y la tabla.
+// [POO: POLIMORFISMO] Implementa con @Override los métodos abstractos de Pantalla a su manera.
+// [CONEXION BD] La pantalla no tiene SQL: guarda y lee todo por medio de PolizaDAO y los demás DAO.
 public class PantallaPolizas extends Pantalla {
 
     private final PolizaDAO dao = new PolizaDAO();   // acceso a datos (capa DAO)

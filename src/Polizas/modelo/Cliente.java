@@ -2,8 +2,10 @@ package Polizas.modelo;
 
 // Capa de modelo: cliente del despacho. Hereda nombre, teléfono y correo de Persona.
 // Se guarda en la tabla cliente por medio de ClienteDAO.
+// [POO: HERENCIA] Cliente extends Persona: hereda id, nombre, teléfono, correo y validarCorreo().
 public class Cliente extends Persona {
 
+    // [POO: ENCAPSULAMIENTO] Atributos propios de Cliente, privados.
     private String rfc;
     private String domicilio;
 
@@ -13,6 +15,7 @@ public class Cliente extends Persona {
 
     // Constructor con todos los datos (lo usa ClienteDAO al leer de la base).
     public Cliente(int id, String nombre, String telefono, String correo, String rfc, String domicilio) {
+        // [POO: HERENCIA] super(...) llama al constructor de la clase padre Persona.
         super(id, nombre, telefono, correo);
         this.rfc = rfc;
         this.domicilio = domicilio;

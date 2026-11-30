@@ -8,8 +8,11 @@ import javax.swing.JTextField;
 
 // Capa de vista - Módulo 1, Gestión de Clientes: alta, consulta, modificación y eliminación.
 // Revisa RFC y correo con el modelo y guarda con ClienteDAO; aquí no hay SQL.
+// [POO: HERENCIA] Hereda de Pantalla el formulario, los botones, el buscador y la tabla.
+// [POO: POLIMORFISMO] Implementa con @Override los métodos abstractos de Pantalla a su manera.
 public class PantallaClientes extends Pantalla {
 
+    // [CONEXION BD] La pantalla no tiene SQL: guarda y lee todo por medio de su DAO.
     private final ClienteDAO dao = new ClienteDAO();   // acceso a datos (capa DAO)
 
     private JTextField txtNombre = new JTextField();

@@ -32,6 +32,7 @@ public class Inicio extends JFrame {
 
         JMenu archivo = new JMenu("Archivo");
         opcion(archivo, "Inicio", this::bienvenida);
+        // [CONEXION BD] Menú Archivo → Probar conexión: llama a Conexion.probar().
         JMenuItem probar = new JMenuItem("Probar conexión");
         probar.addActionListener(e -> JOptionPane.showMessageDialog(this, Conexion.probar()));
         archivo.add(probar);

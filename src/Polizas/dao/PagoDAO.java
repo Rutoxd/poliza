@@ -11,6 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 // DAO de Pago: alta, consulta, modificación y eliminación en la tabla pago.
+// [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
+// [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class PagoDAO implements Dao<Pago> {
 
     // RF-26: guarda la cuota. RN-08 y RN-09: monto positivo y sin pasar del saldo de la póliza.

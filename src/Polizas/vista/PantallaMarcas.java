@@ -7,6 +7,8 @@ import java.util.List;
 import javax.swing.JTextField;
 
 // Capa de vista - catálogo de marcas. Guarda con MarcaDAO.
+// [POO: HERENCIA] Hereda de Pantalla el formulario, los botones, el buscador y la tabla.
+// [POO: POLIMORFISMO] Implementa con @Override los métodos abstractos de Pantalla a su manera.
 public class PantallaMarcas extends Pantalla {
 
     private final MarcaDAO dao = new MarcaDAO();   // acceso a datos (capa DAO)

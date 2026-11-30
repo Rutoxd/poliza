@@ -10,6 +10,8 @@ import java.util.List;
 
 // DAO de TipoPoliza: alta, consulta, modificación y eliminación en la tabla tipoPoliza.
 // Los tipos en uso no se borran: se desactivan con desactivar().
+// [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
+// [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class TipoPolizaDAO implements Dao<TipoPoliza> {
 
     @Override

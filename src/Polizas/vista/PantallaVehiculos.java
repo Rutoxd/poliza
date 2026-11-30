@@ -14,6 +14,8 @@ import javax.swing.JTextField;
 
 // Capa de vista - Módulo 2, Gestión de Vehículos: alta, consulta, modificación y eliminación.
 // El cliente y el modelo se eligen de listas; guarda con VehiculoDAO.
+// [POO: HERENCIA] Hereda de Pantalla el formulario, los botones, el buscador y la tabla.
+// [POO: POLIMORFISMO] Implementa con @Override los métodos abstractos de Pantalla a su manera.
 public class PantallaVehiculos extends Pantalla {
 
     private final VehiculoDAO dao = new VehiculoDAO();   // acceso a datos (capa DAO)
