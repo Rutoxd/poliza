@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO de AvisoVencimiento: alta, consulta, modificación y eliminación en la tabla avisoVencimiento.
+// DAO de AvisoVencimiento: alta, consulta, modificación y eliminación en la tabla avisosVencimiento.
 // Un aviso de tipo POLIZA guarda solo idPoliza; uno de tipo PAGO, solo idPago (ck_aviso_tipo).
 // [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
 // [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
@@ -21,7 +21,7 @@ public class AvisoVencimientoDAO implements Dao<AvisoVencimiento> {
     @Override
     public void registrar(AvisoVencimiento a) throws SQLException {
         boolean esPoliza = a.getTipo() == TipoAviso.POLIZA;
-        a.setId(Conexion.insertar("INSERT INTO avisoVencimiento (tipo, idPoliza, idPago, fechaAviso, medio, "
+        a.setId(Conexion.insertar("INSERT INTO avisosVencimiento (tipo, idPoliza, idPago, fechaAviso, medio, "
                 + "costoRenovacion, resultado) VALUES (?, ?, ?, ?, ?, ?, ?)", a.getTipo().name(),
                 esPoliza ? a.getPoliza().getId() : null, esPoliza ? null : a.getPago().getId(),
                 a.getFechaAviso(), a.getMedio().name(), esPoliza ? a.getCostoRenovacion() : null, a.getResultado()));
@@ -30,24 +30,24 @@ public class AvisoVencimientoDAO implements Dao<AvisoVencimiento> {
     // RF-33: guarda el seguimiento (lo que respondió el cliente) y el medio.
     @Override
     public void actualizar(AvisoVencimiento a) throws SQLException {
-        Conexion.ejecutar("UPDATE avisoVencimiento SET medio = ?, resultado = ? WHERE idAviso = ?",
+        Conexion.ejecutar("UPDATE avisosVencimiento SET medio = ?, resultado = ? WHERE idAviso = ?",
                 a.getMedio().name(), a.getResultado(), a.getId());
     }
 
     @Override
     public void eliminar(int id) throws SQLException {
-        Conexion.ejecutar("DELETE FROM avisoVencimiento WHERE idAviso = ?", id);
+        Conexion.ejecutar("DELETE FROM avisosVencimiento WHERE idAviso = ?", id);
     }
 
     @Override
     public AvisoVencimiento consultar(int id) throws SQLException {
-        List<AvisoVencimiento> lista = buscar("SELECT * FROM avisoVencimiento WHERE idAviso = ?", id);
+        List<AvisoVencimiento> lista = buscar("SELECT * FROM avisosVencimiento WHERE idAviso = ?", id);
         return lista.isEmpty() ? null : lista.get(0);
     }
 
     @Override
     public List<AvisoVencimiento> listar() throws SQLException {
-        return buscar("SELECT * FROM avisoVencimiento ORDER BY fechaAviso DESC");
+        return buscar("SELECT * FROM avisosVencimiento ORDER BY fechaAviso DESC");
     }
 
     // Ejecuta un SELECT de avisoVencimiento y liga cada aviso con su póliza o su cuota.

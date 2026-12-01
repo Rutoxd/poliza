@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // Capa de modelo: póliza de seguro de un vehículo. Es la clase central del sistema.
-// Se guarda en las tablas poliza y polizaCobertura por medio de PolizaDAO.
+// Se guarda en las tablas polizas y polizasCoberturas por medio de PolizaDAO.
 // Corrección de Fase 3: el estado no se guarda, se calcula; y el cliente se obtiene del vehículo.
 // [POO: ENCAPSULAMIENTO] Todos los atributos son private y las reglas (validar, calcularEstado) viven dentro de la clase.
 public class Poliza {

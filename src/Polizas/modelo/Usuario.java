@@ -3,7 +3,7 @@ package Polizas.modelo;
 import java.util.Arrays;
 
 // Capa de modelo: usuario que entra al sistema. Hereda nombre, teléfono y correo de Persona.
-// Se guarda en la tabla usuario por medio de UsuarioDAO, que cifra la contraseña (RNF-03).
+// Se guarda en la tabla usuarios por medio de UsuarioDAO, que cifra la contraseña (RNF-03).
 // [POO: HERENCIA] Usuario extends Persona: hereda id, nombre, teléfono, correo y validarCorreo().
 public class Usuario extends Persona {
 

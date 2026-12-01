@@ -9,7 +9,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO de Usuario: alta, consulta, modificación y eliminación en la tabla usuario.
+// DAO de Usuario: alta, consulta, modificación y eliminación en la tabla usuarios.
 // La contraseña se cifra en la base con SHA-256 (RNF-03) y nunca se lee de vuelta.
 // [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
 // [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
@@ -17,7 +17,7 @@ public class UsuarioDAO implements Dao<Usuario> {
 
     @Override
     public void registrar(Usuario u) throws SQLException {
-        u.setId(Conexion.insertar("INSERT INTO usuario (nombre, telefono, correo, usuario, contrasena, rol, activo) "
+        u.setId(Conexion.insertar("INSERT INTO usuarios (nombre, telefono, correo, usuario, contrasena, rol, activo) "
                 + "VALUES (?, ?, ?, ?, SHA2(?, 256), ?, ?)", u.getNombre(), u.getTelefono(), u.getCorreo(),
                 u.getUsuario(), u.getContrasena(), u.getRol().name(), u.isActivo()));
     }
@@ -25,7 +25,7 @@ public class UsuarioDAO implements Dao<Usuario> {
     // Guarda los cambios de datos y rol (la contraseña no se toca aquí).
     @Override
     public void actualizar(Usuario u) throws SQLException {
-        Conexion.ejecutar("UPDATE usuario SET nombre = ?, telefono = ?, correo = ?, usuario = ?, rol = ?, activo = ? "
+        Conexion.ejecutar("UPDATE usuarios SET nombre = ?, telefono = ?, correo = ?, usuario = ?, rol = ?, activo = ? "
                 + "WHERE idUsuario = ?", u.getNombre(), u.getTelefono(), u.getCorreo(), u.getUsuario(),
                 u.getRol().name(), u.isActivo(), u.getId());
     }
@@ -33,34 +33,34 @@ public class UsuarioDAO implements Dao<Usuario> {
     // La base no deja borrar un usuario que registró pólizas; para esos, desactivar().
     @Override
     public void eliminar(int id) throws SQLException {
-        Conexion.ejecutar("DELETE FROM usuario WHERE idUsuario = ?", id);
+        Conexion.ejecutar("DELETE FROM usuarios WHERE idUsuario = ?", id);
     }
 
     // Deja al usuario sin acceso y conserva quién registró cada póliza.
     public void desactivar(int id) throws SQLException {
-        Conexion.ejecutar("UPDATE usuario SET activo = FALSE WHERE idUsuario = ?", id);
+        Conexion.ejecutar("UPDATE usuarios SET activo = FALSE WHERE idUsuario = ?", id);
     }
 
     @Override
     public Usuario consultar(int id) throws SQLException {
-        List<Usuario> lista = buscar("SELECT * FROM usuario WHERE idUsuario = ?", id);
+        List<Usuario> lista = buscar("SELECT * FROM usuarios WHERE idUsuario = ?", id);
         return lista.isEmpty() ? null : lista.get(0);
     }
 
     @Override
     public List<Usuario> listar() throws SQLException {
-        return buscar("SELECT * FROM usuario ORDER BY nombre");
+        return buscar("SELECT * FROM usuarios ORDER BY nombre");
     }
 
     // Solo los usuarios activos.
     public List<Usuario> listarActivos() throws SQLException {
-        return buscar("SELECT * FROM usuario WHERE activo = TRUE ORDER BY nombre");
+        return buscar("SELECT * FROM usuarios WHERE activo = TRUE ORDER BY nombre");
     }
 
     // RF-35: revisa usuario y contraseña (la base cifra la escrita y la compara).
     // Regresa el usuario con sus datos, o null si no coinciden o está inactivo.
     public Usuario iniciarSesion(String usuario, String contrasena) throws SQLException {
-        List<Usuario> lista = buscar("SELECT * FROM usuario WHERE usuario = ? AND contrasena = SHA2(?, 256) "
+        List<Usuario> lista = buscar("SELECT * FROM usuarios WHERE usuario = ? AND contrasena = SHA2(?, 256) "
                 + "AND activo = TRUE", usuario, contrasena);
         return lista.isEmpty() ? null : lista.get(0);
     }

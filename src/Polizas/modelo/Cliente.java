@@ -1,7 +1,7 @@
 package Polizas.modelo;
 
 // Capa de modelo: cliente del despacho. Hereda nombre, teléfono y correo de Persona.
-// Se guarda en la tabla cliente por medio de ClienteDAO.
+// Se guarda en la tabla clientes por medio de ClienteDAO.
 // [POO: HERENCIA] Cliente extends Persona: hereda id, nombre, teléfono, correo y validarCorreo().
 public class Cliente extends Persona {
 

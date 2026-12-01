@@ -9,31 +9,31 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO de Modelo: alta, consulta, modificación y eliminación en la tabla modelo.
+// DAO de Modelo: alta, consulta, modificación y eliminación en la tabla modelos.
 // Al leer, trae también la marca de cada modelo (JOIN).
 // [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
 // [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class ModeloDAO implements Dao<Modelo> {
 
     private static final String SELECT = "SELECT mo.idModelo, mo.nombreModelo, ma.idMarca, ma.nombreMarca "
-            + "FROM modelo mo JOIN marca ma ON ma.idMarca = mo.idMarca ";
+            + "FROM modelos mo JOIN marcas ma ON ma.idMarca = mo.idMarca ";
 
     @Override
     public void registrar(Modelo m) throws SQLException {
-        m.setId(Conexion.insertar("INSERT INTO modelo (idMarca, nombreModelo) VALUES (?, ?)",
+        m.setId(Conexion.insertar("INSERT INTO modelos (idMarca, nombreModelo) VALUES (?, ?)",
                 m.getMarca().getId(), m.getNombre()));
     }
 
     @Override
     public void actualizar(Modelo m) throws SQLException {
-        Conexion.ejecutar("UPDATE modelo SET idMarca = ?, nombreModelo = ? WHERE idModelo = ?",
+        Conexion.ejecutar("UPDATE modelos SET idMarca = ?, nombreModelo = ? WHERE idModelo = ?",
                 m.getMarca().getId(), m.getNombre(), m.getId());
     }
 
     // La base no deja borrar un modelo que ya usa algún vehículo.
     @Override
     public void eliminar(int id) throws SQLException {
-        Conexion.ejecutar("DELETE FROM modelo WHERE idModelo = ?", id);
+        Conexion.ejecutar("DELETE FROM modelos WHERE idModelo = ?", id);
     }
 
     @Override

@@ -2,7 +2,7 @@ package Polizas.modelo;
 
 // Capa de modelo: modelo de vehículo (Versa, Jetta...). Cada modelo es de una marca (asociación).
 // Clase agregada en la Fase 3: el vehículo guarda su modelo y la marca sale de aquí.
-// Se guarda en la tabla modelo por medio de ModeloDAO.
+// Se guarda en la tabla modelos por medio de ModeloDAO.
 public class Modelo {
 
     private int id;

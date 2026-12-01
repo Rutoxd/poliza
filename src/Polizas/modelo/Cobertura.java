@@ -1,7 +1,7 @@
 package Polizas.modelo;
 
 // Capa de modelo: cobertura que puede incluir una póliza (daños materiales, robo total...).
-// Se guarda en la tabla cobertura por medio de CoberturaDAO.
+// Se guarda en la tabla coberturas por medio de CoberturaDAO.
 public class Cobertura {
 
     private int id;

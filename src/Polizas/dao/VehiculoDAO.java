@@ -11,27 +11,27 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO de Vehiculo (Módulo 2): alta, consulta, modificación y eliminación en la tabla vehiculo.
+// DAO de Vehiculo (Módulo 2): alta, consulta, modificación y eliminación en la tabla vehiculos.
 // Al leer, trae también el cliente, el modelo y la marca (JOIN de cuatro tablas).
 // [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
 // [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class VehiculoDAO implements Dao<Vehiculo> {
 
     private static final String SELECT = "SELECT v.*, c.nombre, c.rfc, c.telefono, c.correo, c.domicilio, "
-            + "mo.nombreModelo, ma.idMarca, ma.nombreMarca FROM vehiculo v "
-            + "JOIN cliente c ON c.idCliente = v.idCliente "
-            + "JOIN modelo mo ON mo.idModelo = v.idModelo "
-            + "JOIN marca ma ON ma.idMarca = mo.idMarca ";
+            + "mo.nombreModelo, ma.idMarca, ma.nombreMarca FROM vehiculos v "
+            + "JOIN clientes c ON c.idCliente = v.idCliente "
+            + "JOIN modelos mo ON mo.idModelo = v.idModelo "
+            + "JOIN marcas ma ON ma.idMarca = mo.idMarca ";
 
     @Override
     public void registrar(Vehiculo v) throws SQLException {
-        v.setId(Conexion.insertar("INSERT INTO vehiculo (idCliente, idModelo, anio, placas, numeroSerie) VALUES (?, ?, ?, ?, ?)",
+        v.setId(Conexion.insertar("INSERT INTO vehiculos (idCliente, idModelo, anio, placas, numeroSerie) VALUES (?, ?, ?, ?, ?)",
                 v.getCliente().getId(), v.getModelo().getId(), v.getAnio(), v.getPlacas(), v.getNumeroSerie()));
     }
 
     @Override
     public void actualizar(Vehiculo v) throws SQLException {
-        Conexion.ejecutar("UPDATE vehiculo SET idCliente = ?, idModelo = ?, anio = ?, placas = ?, numeroSerie = ? "
+        Conexion.ejecutar("UPDATE vehiculos SET idCliente = ?, idModelo = ?, anio = ?, placas = ?, numeroSerie = ? "
                 + "WHERE idVehiculo = ?", v.getCliente().getId(), v.getModelo().getId(), v.getAnio(),
                 v.getPlacas(), v.getNumeroSerie(), v.getId());
     }
@@ -39,7 +39,7 @@ public class VehiculoDAO implements Dao<Vehiculo> {
     // RN-19: la base no deja borrar un vehículo que tiene pólizas o cotizaciones.
     @Override
     public void eliminar(int id) throws SQLException {
-        Conexion.ejecutar("DELETE FROM vehiculo WHERE idVehiculo = ?", id);
+        Conexion.ejecutar("DELETE FROM vehiculos WHERE idVehiculo = ?", id);
     }
 
     @Override
@@ -62,7 +62,7 @@ public class VehiculoDAO implements Dao<Vehiculo> {
     // las fechas dadas. idPolizaExcluida sirve al actualizar, para no compararla consigo misma.
     public boolean tienePolizaVigente(Connection cn, int idVehiculo, java.time.LocalDate inicio,
             java.time.LocalDate fin, int idPolizaExcluida) throws SQLException {
-        String sql = "SELECT COUNT(*) FROM poliza p LEFT JOIN cancelacion ca ON ca.idPoliza = p.idPoliza "
+        String sql = "SELECT COUNT(*) FROM polizas p LEFT JOIN cancelaciones ca ON ca.idPoliza = p.idPoliza "
                 + "WHERE p.idVehiculo = ? AND p.idPoliza <> ? AND p.fechaInicio < ? AND p.fechaFin > ? "
                 + "AND (ca.estado IS NULL OR ca.estado <> 'BAJA_REGISTRADA')";
         try (PreparedStatement ps = Conexion.preparar(cn, sql, idVehiculo, idPolizaExcluida, fin, inicio);

@@ -10,7 +10,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO de Cotizacion: alta, consulta, modificación y eliminación en la tabla cotizacion.
+// DAO de Cotizacion: alta, consulta, modificación y eliminación en la tabla cotizaciones.
 // [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
 // [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class CotizacionDAO implements Dao<Cotizacion> {
@@ -22,7 +22,7 @@ public class CotizacionDAO implements Dao<Cotizacion> {
     // RF-09: guarda la cotización con su vehículo, aseguradora y tipo de póliza (RN-06).
     @Override
     public void registrar(Cotizacion c) throws SQLException {
-        c.setId(Conexion.insertar("INSERT INTO cotizacion (idVehiculo, idAseguradora, idTipoPoliza, fecha, costo, "
+        c.setId(Conexion.insertar("INSERT INTO cotizaciones (idVehiculo, idAseguradora, idTipoPoliza, fecha, costo, "
                 + "formaPago, estado) VALUES (?, ?, ?, ?, ?, ?, ?)", c.getVehiculo().getId(), c.getAseguradora().getId(),
                 c.getTipoPoliza().getId(), c.getFecha(), c.getCosto(), c.getFormaPago().name(), c.getEstado()));
     }
@@ -30,7 +30,7 @@ public class CotizacionDAO implements Dao<Cotizacion> {
     // Guarda los cambios; por ejemplo, cuando el cliente la acepta.
     @Override
     public void actualizar(Cotizacion c) throws SQLException {
-        Conexion.ejecutar("UPDATE cotizacion SET idVehiculo = ?, idAseguradora = ?, idTipoPoliza = ?, fecha = ?, "
+        Conexion.ejecutar("UPDATE cotizaciones SET idVehiculo = ?, idAseguradora = ?, idTipoPoliza = ?, fecha = ?, "
                 + "costo = ?, formaPago = ?, estado = ? WHERE idCotizacion = ?", c.getVehiculo().getId(),
                 c.getAseguradora().getId(), c.getTipoPoliza().getId(), c.getFecha(), c.getCosto(),
                 c.getFormaPago().name(), c.getEstado(), c.getId());
@@ -39,18 +39,18 @@ public class CotizacionDAO implements Dao<Cotizacion> {
     // La base no deja borrar una cotización que ya generó una póliza.
     @Override
     public void eliminar(int id) throws SQLException {
-        Conexion.ejecutar("DELETE FROM cotizacion WHERE idCotizacion = ?", id);
+        Conexion.ejecutar("DELETE FROM cotizaciones WHERE idCotizacion = ?", id);
     }
 
     @Override
     public Cotizacion consultar(int id) throws SQLException {
-        List<Cotizacion> lista = buscar("SELECT * FROM cotizacion WHERE idCotizacion = ?", id);
+        List<Cotizacion> lista = buscar("SELECT * FROM cotizaciones WHERE idCotizacion = ?", id);
         return lista.isEmpty() ? null : lista.get(0);
     }
 
     @Override
     public List<Cotizacion> listar() throws SQLException {
-        return buscar("SELECT * FROM cotizacion ORDER BY fecha DESC");
+        return buscar("SELECT * FROM cotizaciones ORDER BY fecha DESC");
     }
 
     // Ejecuta un SELECT de cotizacion y arma cada cotización con su vehículo, aseguradora y tipo.

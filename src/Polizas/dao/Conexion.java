@@ -94,8 +94,8 @@ public class Conexion {
 
     // Prueba la conexión y regresa un resumen: servidor, base y registros por tabla.
     public static String probar() {
-        String[] tablas = {"marca", "modelo", "aseguradora", "tipoPoliza", "cobertura", "cliente", "usuario",
-            "vehiculo", "cotizacion", "poliza", "polizaCobertura", "pago", "avisoVencimiento", "cancelacion"};
+        String[] tablas = {"marcas", "modelos", "aseguradoras", "tiposPoliza", "coberturas", "clientes", "usuarios",
+            "vehiculos", "cotizaciones", "polizas", "polizasCoberturas", "pagos", "avisosVencimiento", "cancelaciones"};
         StringBuilder sb = new StringBuilder();
         try (Connection cn = conectar()) {
             DatabaseMetaData meta = cn.getMetaData();

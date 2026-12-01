@@ -1,7 +1,7 @@
 package Polizas.modelo;
 
 // Capa de modelo: vehículo de un cliente. Marca y modelo se toman de la clase Modelo (corrección de Fase 3).
-// Se guarda en la tabla vehiculo por medio de VehiculoDAO.
+// Se guarda en la tabla vehiculos por medio de VehiculoDAO.
 public class Vehiculo {
 
     public static final int ANIO_MINIMO = 1950;

@@ -3,7 +3,7 @@ package Polizas.modelo;
 import java.time.LocalDate;
 
 // Capa de modelo: cuota de pago de una póliza (composición: no existe sin su póliza). RF-26.
-// Se guarda en la tabla pago por medio de PagoDAO.
+// Se guarda en la tabla pagos por medio de PagoDAO.
 // Corrección de Fase 3: el estado no se guarda; estaVencido() lo calcula.
 public class Pago {
 

@@ -8,44 +8,44 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO de Cliente (Módulo 1): alta, consulta, modificación y eliminación en la tabla cliente.
+// DAO de Cliente (Módulo 1): alta, consulta, modificación y eliminación en la tabla clientes.
 // [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
 // [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class ClienteDAO implements Dao<Cliente> {
 
     @Override
     public void registrar(Cliente c) throws SQLException {
-        c.setId(Conexion.insertar("INSERT INTO cliente (nombre, rfc, telefono, correo, domicilio) VALUES (?, ?, ?, ?, ?)",
+        c.setId(Conexion.insertar("INSERT INTO clientes (nombre, rfc, telefono, correo, domicilio) VALUES (?, ?, ?, ?, ?)",
                 c.getNombre(), c.getRfc(), c.getTelefono(), c.getCorreo(), c.getDomicilio()));
     }
 
     @Override
     public void actualizar(Cliente c) throws SQLException {
-        Conexion.ejecutar("UPDATE cliente SET nombre = ?, rfc = ?, telefono = ?, correo = ?, domicilio = ? WHERE idCliente = ?",
+        Conexion.ejecutar("UPDATE clientes SET nombre = ?, rfc = ?, telefono = ?, correo = ?, domicilio = ? WHERE idCliente = ?",
                 c.getNombre(), c.getRfc(), c.getTelefono(), c.getCorreo(), c.getDomicilio(), c.getId());
     }
 
     // RN-19: la base no deja borrar un cliente que tiene vehículos registrados.
     @Override
     public void eliminar(int id) throws SQLException {
-        Conexion.ejecutar("DELETE FROM cliente WHERE idCliente = ?", id);
+        Conexion.ejecutar("DELETE FROM clientes WHERE idCliente = ?", id);
     }
 
     @Override
     public Cliente consultar(int id) throws SQLException {
-        List<Cliente> lista = buscar("SELECT * FROM cliente WHERE idCliente = ?", id);
+        List<Cliente> lista = buscar("SELECT * FROM clientes WHERE idCliente = ?", id);
         return lista.isEmpty() ? null : lista.get(0);
     }
 
     @Override
     public List<Cliente> listar() throws SQLException {
-        return buscar("SELECT * FROM cliente ORDER BY nombre");
+        return buscar("SELECT * FROM clientes ORDER BY nombre");
     }
 
     // RF-02: busca clientes cuyo nombre o RFC contenga el texto.
     public List<Cliente> buscarPorNombreORfc(String texto) throws SQLException {
         String patron = "%" + texto + "%";
-        return buscar("SELECT * FROM cliente WHERE nombre LIKE ? OR rfc LIKE ? ORDER BY nombre", patron, patron);
+        return buscar("SELECT * FROM clientes WHERE nombre LIKE ? OR rfc LIKE ? ORDER BY nombre", patron, patron);
     }
 
     // Ejecuta un SELECT de cliente y convierte cada fila en un objeto Cliente.

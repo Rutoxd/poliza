@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 // Capa de modelo: cotización de un seguro para un vehículo, con una aseguradora y un tipo de póliza.
 // Si el cliente la acepta, de ella se genera la póliza (RF-09, RF-10).
-// Se guarda en la tabla cotizacion por medio de CotizacionDAO.
+// Se guarda en la tabla cotizaciones por medio de CotizacionDAO.
 public class Cotizacion {
 
     private int id;

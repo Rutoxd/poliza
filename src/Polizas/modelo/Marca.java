@@ -1,7 +1,7 @@
 package Polizas.modelo;
 
 // Capa de modelo: marca de vehículo (Nissan, Toyota...). Clase agregada en la Fase 3 al normalizar.
-// Se guarda en la tabla marca por medio de MarcaDAO.
+// Se guarda en la tabla marcas por medio de MarcaDAO.
 public class Marca {
 
     private int id;

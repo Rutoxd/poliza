@@ -1,7 +1,7 @@
 package Polizas.modelo;
 
 // Capa de modelo: aseguradora con la que trabaja el despacho. Cotiza y emite las pólizas.
-// Se guarda en la tabla aseguradora por medio de AseguradoraDAO.
+// Se guarda en la tabla aseguradoras por medio de AseguradoraDAO.
 public class Aseguradora {
 
     private int id;

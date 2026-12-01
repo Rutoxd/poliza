@@ -10,7 +10,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO de Poliza (Módulo 3): alta, consulta, modificación y eliminación en las tablas poliza
+// DAO de Poliza (Módulo 3): alta, consulta, modificación y eliminación en las tablas polizas
 // y polizaCobertura. Usa los demás DAO para armar la póliza completa (asociación entre clases).
 // [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
 // [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
@@ -35,7 +35,7 @@ public class PolizaDAO implements Dao<Poliza> {
             cn.setAutoCommit(false);
             try {
                 revisarVigencia(cn, p);
-                p.setId(Conexion.insertar(cn, "INSERT INTO poliza (numero, idAseguradora, idTipoPoliza, idVehiculo, "
+                p.setId(Conexion.insertar(cn, "INSERT INTO polizas (numero, idAseguradora, idTipoPoliza, idVehiculo, "
                         + "idCotizacion, idPolizaAnterior, idUsuario, fechaInicio, fechaFin, primaTotal) "
                         + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         p.getNumero(), p.getAseguradora().getId(), p.getTipoPoliza().getId(), p.getVehiculo().getId(),
@@ -60,11 +60,11 @@ public class PolizaDAO implements Dao<Poliza> {
             cn.setAutoCommit(false);
             try {
                 revisarVigencia(cn, p);
-                Conexion.ejecutar(cn, "UPDATE poliza SET numero = ?, idAseguradora = ?, idTipoPoliza = ?, idVehiculo = ?, "
+                Conexion.ejecutar(cn, "UPDATE polizas SET numero = ?, idAseguradora = ?, idTipoPoliza = ?, idVehiculo = ?, "
                         + "fechaInicio = ?, fechaFin = ?, primaTotal = ? WHERE idPoliza = ?",
                         p.getNumero(), p.getAseguradora().getId(), p.getTipoPoliza().getId(), p.getVehiculo().getId(),
                         p.getFechaInicio(), p.getFechaFin(), p.getPrimaTotal(), p.getId());
-                Conexion.ejecutar(cn, "DELETE FROM polizaCobertura WHERE idPoliza = ?", p.getId());
+                Conexion.ejecutar(cn, "DELETE FROM polizasCoberturas WHERE idPoliza = ?", p.getId());
                 guardarCoberturas(cn, p);
                 cn.commit();
             } catch (SQLException | RuntimeException e) {
@@ -78,7 +78,7 @@ public class PolizaDAO implements Dao<Poliza> {
     // tiene pagos, avisos o cancelación.
     @Override
     public void eliminar(int id) throws SQLException {
-        Conexion.ejecutar("DELETE FROM poliza WHERE idPoliza = ?", id);
+        Conexion.ejecutar("DELETE FROM polizas WHERE idPoliza = ?", id);
     }
 
     // Regresa la póliza con su vehículo (y cliente), aseguradora, tipo, usuario, coberturas,
@@ -88,7 +88,7 @@ public class PolizaDAO implements Dao<Poliza> {
         Poliza p = new Poliza();
         int idVehiculo, idAseguradora, idTipo, idUsuario, idCotizacion, idAnterior;
         try (Connection cn = Conexion.conectar();
-             PreparedStatement ps = Conexion.preparar(cn, "SELECT * FROM poliza WHERE idPoliza = ?", id);
+             PreparedStatement ps = Conexion.preparar(cn, "SELECT * FROM polizas WHERE idPoliza = ?", id);
              ResultSet rs = ps.executeQuery()) {
             if (!rs.next()) {
                 return null;
@@ -126,23 +126,23 @@ public class PolizaDAO implements Dao<Poliza> {
     // RF-12: todas las pólizas, de la que vence primero a la última.
     @Override
     public List<Poliza> listar() throws SQLException {
-        return listarIds("SELECT idPoliza FROM poliza ORDER BY fechaFin");
+        return listarIds("SELECT idPoliza FROM polizas ORDER BY fechaFin");
     }
 
     // RF-12: pólizas de un cliente (a través de sus vehículos).
     public List<Poliza> listarPorCliente(int idCliente) throws SQLException {
-        return listarIds("SELECT p.idPoliza FROM poliza p JOIN vehiculo v ON v.idVehiculo = p.idVehiculo "
+        return listarIds("SELECT p.idPoliza FROM polizas p JOIN vehiculos v ON v.idVehiculo = p.idVehiculo "
                 + "WHERE v.idCliente = ? ORDER BY p.fechaFin", idCliente);
     }
 
     // RF-15: historial de pólizas de un vehículo.
     public List<Poliza> listarPorVehiculo(int idVehiculo) throws SQLException {
-        return listarIds("SELECT idPoliza FROM poliza WHERE idVehiculo = ? ORDER BY fechaInicio", idVehiculo);
+        return listarIds("SELECT idPoliza FROM polizas WHERE idVehiculo = ? ORDER BY fechaInicio", idVehiculo);
     }
 
     // RF-28: pólizas que vencen en los próximos 7 días o que ya vencieron.
     public List<Poliza> listarPorVencer() throws SQLException {
-        return listarIds("SELECT idPoliza FROM poliza WHERE fechaFin <= DATE_ADD(CURDATE(), INTERVAL ? DAY) "
+        return listarIds("SELECT idPoliza FROM polizas WHERE fechaFin <= DATE_ADD(CURDATE(), INTERVAL ? DAY) "
                 + "ORDER BY fechaFin", Poliza.DIAS_POR_VENCER);
     }
 
@@ -173,7 +173,7 @@ public class PolizaDAO implements Dao<Poliza> {
     // Guarda en polizaCobertura una fila por cada cobertura de la póliza.
     private void guardarCoberturas(Connection cn, Poliza p) throws SQLException {
         for (Cobertura c : p.getCoberturas()) {
-            Conexion.ejecutar(cn, "INSERT INTO polizaCobertura (idPoliza, idCobertura) VALUES (?, ?)", p.getId(), c.getId());
+            Conexion.ejecutar(cn, "INSERT INTO polizasCoberturas (idPoliza, idCobertura) VALUES (?, ?)", p.getId(), c.getId());
         }
     }
 }

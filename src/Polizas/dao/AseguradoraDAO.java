@@ -8,38 +8,38 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO de Aseguradora: alta, consulta, modificación y eliminación en la tabla aseguradora.
+// DAO de Aseguradora: alta, consulta, modificación y eliminación en la tabla aseguradoras.
 // [POO: POLIMORFISMO] implements Dao: da su propia versión de registrar, actualizar, eliminar, consultar y listar.
 // [CONEXION BD] Aquí está el SQL de esta clase; usa Conexion con consultas parametrizadas (?).
 public class AseguradoraDAO implements Dao<Aseguradora> {
 
     @Override
     public void registrar(Aseguradora a) throws SQLException {
-        a.setId(Conexion.insertar("INSERT INTO aseguradora (nombre, telefono, correo) VALUES (?, ?, ?)",
+        a.setId(Conexion.insertar("INSERT INTO aseguradoras (nombre, telefono, correo) VALUES (?, ?, ?)",
                 a.getNombre(), a.getTelefono(), a.getCorreo()));
     }
 
     @Override
     public void actualizar(Aseguradora a) throws SQLException {
-        Conexion.ejecutar("UPDATE aseguradora SET nombre = ?, telefono = ?, correo = ? WHERE idAseguradora = ?",
+        Conexion.ejecutar("UPDATE aseguradoras SET nombre = ?, telefono = ?, correo = ? WHERE idAseguradora = ?",
                 a.getNombre(), a.getTelefono(), a.getCorreo(), a.getId());
     }
 
     // La base no deja borrar una aseguradora que tiene cotizaciones o pólizas.
     @Override
     public void eliminar(int id) throws SQLException {
-        Conexion.ejecutar("DELETE FROM aseguradora WHERE idAseguradora = ?", id);
+        Conexion.ejecutar("DELETE FROM aseguradoras WHERE idAseguradora = ?", id);
     }
 
     @Override
     public Aseguradora consultar(int id) throws SQLException {
-        List<Aseguradora> lista = buscar("SELECT * FROM aseguradora WHERE idAseguradora = ?", id);
+        List<Aseguradora> lista = buscar("SELECT * FROM aseguradoras WHERE idAseguradora = ?", id);
         return lista.isEmpty() ? null : lista.get(0);
     }
 
     @Override
     public List<Aseguradora> listar() throws SQLException {
-        return buscar("SELECT * FROM aseguradora ORDER BY nombre");
+        return buscar("SELECT * FROM aseguradoras ORDER BY nombre");
     }
 
     // Ejecuta un SELECT de aseguradora y convierte cada fila en un objeto Aseguradora.

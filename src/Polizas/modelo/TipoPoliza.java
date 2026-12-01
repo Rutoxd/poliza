@@ -2,7 +2,7 @@ package Polizas.modelo;
 
 // Capa de modelo: tipo de póliza del catálogo (amplia, limitada...). Es clase y no enumeración
 // porque los tipos pueden cambiar según el contrato con la aseguradora.
-// Se guarda en la tabla tipoPoliza por medio de TipoPolizaDAO. No se borra: se desactiva.
+// Se guarda en la tabla tiposPoliza por medio de TipoPolizaDAO. No se borra: se desactiva.
 public class TipoPoliza {
 
     private int id;

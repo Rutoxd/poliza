@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 // Capa de modelo: cancelación de una póliza (composición: no existe sin su póliza). RF-21 a RF-23.
 // Pasos: SOLICITADA -> VALIDADA (vendedor) -> AUTORIZADA (encargado) -> BAJA_REGISTRADA (administrador).
-// Se guarda en la tabla cancelacion por medio de CancelacionDAO.
+// Se guarda en la tabla cancelaciones por medio de CancelacionDAO.
 public class Cancelacion {
 
     private int id;

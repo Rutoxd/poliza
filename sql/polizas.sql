@@ -13,21 +13,21 @@ USE polizas;
 -- Catálogos
 -- ---------------------------------------------------------------------
 
-CREATE TABLE marca (
+CREATE TABLE marcas (
     idMarca      INT AUTO_INCREMENT PRIMARY KEY,
     nombreMarca  VARCHAR(100) NOT NULL,
     CONSTRAINT uq_marca_nombre UNIQUE (nombreMarca)
 ) ENGINE = InnoDB;
 
-CREATE TABLE modelo (
+CREATE TABLE modelos (
     idModelo      INT AUTO_INCREMENT PRIMARY KEY,
     idMarca       INT NOT NULL,
     nombreModelo  VARCHAR(100) NOT NULL,
     CONSTRAINT uq_modelo_marca UNIQUE (idMarca, nombreModelo),
-    CONSTRAINT fk_modelo_marca FOREIGN KEY (idMarca) REFERENCES marca (idMarca)
+    CONSTRAINT fk_modelo_marca FOREIGN KEY (idMarca) REFERENCES marcas (idMarca)
 ) ENGINE = InnoDB;
 
-CREATE TABLE aseguradora (
+CREATE TABLE aseguradoras (
     idAseguradora  INT AUTO_INCREMENT PRIMARY KEY,
     nombre         VARCHAR(120) NOT NULL,
     telefono       VARCHAR(15),
@@ -35,7 +35,7 @@ CREATE TABLE aseguradora (
     CONSTRAINT uq_aseguradora_nombre UNIQUE (nombre)
 ) ENGINE = InnoDB;
 
-CREATE TABLE tipoPoliza (
+CREATE TABLE tiposPoliza (
     idTipoPoliza  INT AUTO_INCREMENT PRIMARY KEY,
     nombre        VARCHAR(60) NOT NULL,
     descripcion   VARCHAR(255),
@@ -43,7 +43,7 @@ CREATE TABLE tipoPoliza (
     CONSTRAINT uq_tipoPoliza_nombre UNIQUE (nombre)
 ) ENGINE = InnoDB;
 
-CREATE TABLE cobertura (
+CREATE TABLE coberturas (
     idCobertura  INT AUTO_INCREMENT PRIMARY KEY,
     nombre       VARCHAR(80) NOT NULL,
     descripcion  VARCHAR(255),
@@ -54,7 +54,7 @@ CREATE TABLE cobertura (
 -- Personas (Cliente y Usuario heredan de Persona en el diseño de clases)
 -- ---------------------------------------------------------------------
 
-CREATE TABLE cliente (
+CREATE TABLE clientes (
     idCliente  INT AUTO_INCREMENT PRIMARY KEY,
     nombre     VARCHAR(120) NOT NULL,
     rfc        VARCHAR(13) NOT NULL,
@@ -65,7 +65,7 @@ CREATE TABLE cliente (
     CONSTRAINT ck_cliente_rfc CHECK (CHAR_LENGTH(rfc) IN (12, 13))
 ) ENGINE = InnoDB;
 
-CREATE TABLE usuario (
+CREATE TABLE usuarios (
     idUsuario   INT AUTO_INCREMENT PRIMARY KEY,
     nombre      VARCHAR(120) NOT NULL,
     telefono    VARCHAR(15),
@@ -81,7 +81,7 @@ CREATE TABLE usuario (
 -- Vehículos y cotizaciones
 -- ---------------------------------------------------------------------
 
-CREATE TABLE vehiculo (
+CREATE TABLE vehiculos (
     idVehiculo   INT AUTO_INCREMENT PRIMARY KEY,
     idCliente    INT NOT NULL,
     idModelo     INT NOT NULL,
@@ -91,11 +91,11 @@ CREATE TABLE vehiculo (
     CONSTRAINT uq_vehiculo_placas UNIQUE (placas),
     CONSTRAINT uq_vehiculo_serie UNIQUE (numeroSerie),
     CONSTRAINT ck_vehiculo_anio CHECK (anio BETWEEN 1950 AND 2100),
-    CONSTRAINT fk_vehiculo_cliente FOREIGN KEY (idCliente) REFERENCES cliente (idCliente),
-    CONSTRAINT fk_vehiculo_modelo FOREIGN KEY (idModelo) REFERENCES modelo (idModelo)
+    CONSTRAINT fk_vehiculo_cliente FOREIGN KEY (idCliente) REFERENCES clientes (idCliente),
+    CONSTRAINT fk_vehiculo_modelo FOREIGN KEY (idModelo) REFERENCES modelos (idModelo)
 ) ENGINE = InnoDB;
 
-CREATE TABLE cotizacion (
+CREATE TABLE cotizaciones (
     idCotizacion   INT AUTO_INCREMENT PRIMARY KEY,
     idVehiculo     INT NOT NULL,
     idAseguradora  INT NOT NULL,
@@ -105,16 +105,16 @@ CREATE TABLE cotizacion (
     formaPago      ENUM('CONTADO', 'SEMESTRAL', 'TRIMESTRAL', 'MENSUAL') NOT NULL,
     estado         ENUM('PENDIENTE', 'ACEPTADA', 'RECHAZADA') NOT NULL DEFAULT 'PENDIENTE',
     CONSTRAINT ck_cotizacion_costo CHECK (costo > 0),
-    CONSTRAINT fk_cotizacion_vehiculo FOREIGN KEY (idVehiculo) REFERENCES vehiculo (idVehiculo),
-    CONSTRAINT fk_cotizacion_aseguradora FOREIGN KEY (idAseguradora) REFERENCES aseguradora (idAseguradora),
-    CONSTRAINT fk_cotizacion_tipo FOREIGN KEY (idTipoPoliza) REFERENCES tipoPoliza (idTipoPoliza)
+    CONSTRAINT fk_cotizacion_vehiculo FOREIGN KEY (idVehiculo) REFERENCES vehiculos (idVehiculo),
+    CONSTRAINT fk_cotizacion_aseguradora FOREIGN KEY (idAseguradora) REFERENCES aseguradoras (idAseguradora),
+    CONSTRAINT fk_cotizacion_tipo FOREIGN KEY (idTipoPoliza) REFERENCES tiposPoliza (idTipoPoliza)
 ) ENGINE = InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Pólizas
 -- ---------------------------------------------------------------------
 
-CREATE TABLE poliza (
+CREATE TABLE polizas (
     idPoliza          INT AUTO_INCREMENT PRIMARY KEY,
     numero            VARCHAR(30) NOT NULL,
     idAseguradora     INT NOT NULL,
@@ -131,23 +131,23 @@ CREATE TABLE poliza (
     CONSTRAINT uq_poliza_anterior UNIQUE (idPolizaAnterior),
     CONSTRAINT ck_poliza_vigencia CHECK (fechaFin > fechaInicio),
     CONSTRAINT ck_poliza_prima CHECK (primaTotal > 0),
-    CONSTRAINT fk_poliza_aseguradora FOREIGN KEY (idAseguradora) REFERENCES aseguradora (idAseguradora),
-    CONSTRAINT fk_poliza_tipo FOREIGN KEY (idTipoPoliza) REFERENCES tipoPoliza (idTipoPoliza),
-    CONSTRAINT fk_poliza_vehiculo FOREIGN KEY (idVehiculo) REFERENCES vehiculo (idVehiculo),
-    CONSTRAINT fk_poliza_cotizacion FOREIGN KEY (idCotizacion) REFERENCES cotizacion (idCotizacion),
-    CONSTRAINT fk_poliza_anterior FOREIGN KEY (idPolizaAnterior) REFERENCES poliza (idPoliza),
-    CONSTRAINT fk_poliza_usuario FOREIGN KEY (idUsuario) REFERENCES usuario (idUsuario)
+    CONSTRAINT fk_poliza_aseguradora FOREIGN KEY (idAseguradora) REFERENCES aseguradoras (idAseguradora),
+    CONSTRAINT fk_poliza_tipo FOREIGN KEY (idTipoPoliza) REFERENCES tiposPoliza (idTipoPoliza),
+    CONSTRAINT fk_poliza_vehiculo FOREIGN KEY (idVehiculo) REFERENCES vehiculos (idVehiculo),
+    CONSTRAINT fk_poliza_cotizacion FOREIGN KEY (idCotizacion) REFERENCES cotizaciones (idCotizacion),
+    CONSTRAINT fk_poliza_anterior FOREIGN KEY (idPolizaAnterior) REFERENCES polizas (idPoliza),
+    CONSTRAINT fk_poliza_usuario FOREIGN KEY (idUsuario) REFERENCES usuarios (idUsuario)
 ) ENGINE = InnoDB;
 
-CREATE TABLE polizaCobertura (
+CREATE TABLE polizasCoberturas (
     idPoliza     INT NOT NULL,
     idCobertura  INT NOT NULL,
     CONSTRAINT pk_polizaCobertura PRIMARY KEY (idPoliza, idCobertura),
-    CONSTRAINT fk_pc_poliza FOREIGN KEY (idPoliza) REFERENCES poliza (idPoliza) ON DELETE CASCADE,
-    CONSTRAINT fk_pc_cobertura FOREIGN KEY (idCobertura) REFERENCES cobertura (idCobertura)
+    CONSTRAINT fk_pc_poliza FOREIGN KEY (idPoliza) REFERENCES polizas (idPoliza) ON DELETE CASCADE,
+    CONSTRAINT fk_pc_cobertura FOREIGN KEY (idCobertura) REFERENCES coberturas (idCobertura)
 ) ENGINE = InnoDB;
 
-CREATE TABLE pago (
+CREATE TABLE pagos (
     idPago       INT AUTO_INCREMENT PRIMARY KEY,
     idPoliza     INT NOT NULL,
     numeroCuota  TINYINT NOT NULL,
@@ -160,10 +160,10 @@ CREATE TABLE pago (
     CONSTRAINT ck_pago_monto CHECK (monto > 0),
     CONSTRAINT ck_pago_cuota CHECK (numeroCuota >= 1),
     CONSTRAINT ck_pago_metodo CHECK (fechaPago IS NULL OR metodoPago IS NOT NULL),
-    CONSTRAINT fk_pago_poliza FOREIGN KEY (idPoliza) REFERENCES poliza (idPoliza)
+    CONSTRAINT fk_pago_poliza FOREIGN KEY (idPoliza) REFERENCES polizas (idPoliza)
 ) ENGINE = InnoDB;
 
-CREATE TABLE avisoVencimiento (
+CREATE TABLE avisosVencimiento (
     idAviso          INT AUTO_INCREMENT PRIMARY KEY,
     tipo             ENUM('POLIZA', 'PAGO') NOT NULL,
     idPoliza         INT NULL,
@@ -177,11 +177,11 @@ CREATE TABLE avisoVencimiento (
         OR (tipo = 'PAGO' AND idPago IS NOT NULL AND idPoliza IS NULL AND costoRenovacion IS NULL)
     ),
     CONSTRAINT ck_aviso_costo CHECK (costoRenovacion IS NULL OR costoRenovacion > 0),
-    CONSTRAINT fk_aviso_poliza FOREIGN KEY (idPoliza) REFERENCES poliza (idPoliza),
-    CONSTRAINT fk_aviso_pago FOREIGN KEY (idPago) REFERENCES pago (idPago)
+    CONSTRAINT fk_aviso_poliza FOREIGN KEY (idPoliza) REFERENCES polizas (idPoliza),
+    CONSTRAINT fk_aviso_pago FOREIGN KEY (idPago) REFERENCES pagos (idPago)
 ) ENGINE = InnoDB;
 
-CREATE TABLE cancelacion (
+CREATE TABLE cancelaciones (
     idCancelacion    INT AUTO_INCREMENT PRIMARY KEY,
     idPoliza         INT NOT NULL,
     fechaSolicitud   DATE NOT NULL,
@@ -191,7 +191,7 @@ CREATE TABLE cancelacion (
     montoDevolucion  DECIMAL(10, 2) NULL,
     CONSTRAINT uq_cancelacion_poliza UNIQUE (idPoliza),
     CONSTRAINT ck_cancelacion_monto CHECK (montoDevolucion IS NULL OR montoDevolucion >= 0),
-    CONSTRAINT fk_cancelacion_poliza FOREIGN KEY (idPoliza) REFERENCES poliza (idPoliza)
+    CONSTRAINT fk_cancelacion_poliza FOREIGN KEY (idPoliza) REFERENCES polizas (idPoliza)
 ) ENGINE = InnoDB;
 
 -- ---------------------------------------------------------------------
@@ -207,11 +207,11 @@ SELECT p.idPoliza, p.numero, a.nombre AS aseguradora, c.nombre AS cliente, v.pla
            WHEN DATEDIFF(p.fechaFin, CURDATE()) <= 7 THEN 'POR_VENCER'
            ELSE 'VIGENTE'
        END AS estado
-FROM poliza p
-JOIN aseguradora a ON a.idAseguradora = p.idAseguradora
-JOIN vehiculo v ON v.idVehiculo = p.idVehiculo
-JOIN cliente c ON c.idCliente = v.idCliente
-LEFT JOIN cancelacion ca ON ca.idPoliza = p.idPoliza;
+FROM polizas p
+JOIN aseguradoras a ON a.idAseguradora = p.idAseguradora
+JOIN vehiculos v ON v.idVehiculo = p.idVehiculo
+JOIN clientes c ON c.idCliente = v.idCliente
+LEFT JOIN cancelaciones ca ON ca.idPoliza = p.idPoliza;
 
 CREATE VIEW vistaPago AS
 SELECT idPago, idPoliza, numeroCuota, monto, fechaLimite, fechaPago,
@@ -220,14 +220,14 @@ SELECT idPago, idPoliza, numeroCuota, monto, fechaLimite, fechaPago,
            WHEN fechaLimite < CURDATE() THEN 'VENCIDO'
            ELSE 'PENDIENTE'
        END AS estado
-FROM pago;
+FROM pagos;
 
 CREATE VIEW vistaSaldoPoliza AS
 SELECT p.idPoliza, p.numero, p.primaTotal,
        COALESCE(SUM(CASE WHEN pg.fechaPago IS NOT NULL THEN pg.monto END), 0) AS pagado,
        p.primaTotal - COALESCE(SUM(CASE WHEN pg.fechaPago IS NOT NULL THEN pg.monto END), 0) AS saldo
-FROM poliza p
-LEFT JOIN pago pg ON pg.idPoliza = p.idPoliza
+FROM polizas p
+LEFT JOIN pagos pg ON pg.idPoliza = p.idPoliza
 GROUP BY p.idPoliza, p.numero, p.primaTotal;
 
 -- ---------------------------------------------------------------------

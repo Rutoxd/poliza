@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
 // Capa de modelo: aviso al cliente de que se acerca el fin de su póliza (tipo POLIZA) o una cuota
-// (tipo PAGO). RF-31 a RF-33. Se guarda en la tabla avisoVencimiento por medio de AvisoVencimientoDAO.
+// (tipo PAGO). RF-31 a RF-33. Se guarda en la tabla avisosVencimiento por medio de AvisoVencimientoDAO.
 // Corrección de Fase 3: la fecha y el monto no se guardan aquí, se toman de la póliza o de la cuota;
 // solo se guarda costoRenovacion en avisos de póliza.
 public class AvisoVencimiento {
